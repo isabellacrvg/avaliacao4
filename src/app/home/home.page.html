@@ -6,6 +6,30 @@
 
 <ion-content class="ion-padding">
 
+  <h2>Cadastro Firebase</h2>
+
+  <ion-input
+    label="Nome"
+    labelPlacement="floating"
+    [(ngModel)]="nome">
+  </ion-input>
+
+  <br>
+
+  <ion-input
+    label="E-mail"
+    labelPlacement="floating"
+    [(ngModel)]="email">
+  </ion-input>
+
+  <br>
+
+  <ion-button expand="block" (click)="salvarUsuario()">
+    Salvar no Firebase
+  </ion-button>
+
+  <hr>
+
   <h2>Usuários da API</h2>
 
   <ion-list>

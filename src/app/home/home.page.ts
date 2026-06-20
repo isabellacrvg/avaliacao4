@@ -7,10 +7,15 @@ import {
   IonContent,
   IonList,
   IonItem,
-  IonLabel
+  IonLabel,
+  IonInput,
+  IonButton
 } from '@ionic/angular/standalone';
 
+import { FormsModule } from '@angular/forms';
+
 import { Api } from '../services/api';
+import { FirebaseService } from '../services/firebase';
 
 @Component({
   selector: 'app-home',
@@ -18,24 +23,46 @@ import { Api } from '../services/api';
   styleUrls: ['home.page.scss'],
   imports: [
     CommonModule,
+    FormsModule,
     IonHeader,
     IonToolbar,
     IonTitle,
     IonContent,
     IonList,
     IonItem,
-    IonLabel
+    IonLabel,
+    IonInput,
+    IonButton
   ],
 })
 export class HomePage implements OnInit {
 
   usuarios: any[] = [];
 
-  constructor(private api: Api) {}
+  nome = '';
+  email = '';
+
+  constructor(
+    private api: Api,
+    private firebase: FirebaseService
+  ) {}
 
   ngOnInit() {
     this.api.getUsuarios().subscribe((dados: any) => {
       this.usuarios = dados;
+    });
+  }
+
+  salvarUsuario() {
+    const usuario = {
+      nome: this.nome,
+      email: this.email
+    };
+
+    this.firebase.salvar(usuario).subscribe(() => {
+      alert('Usuário salvo no Firebase!');
+      this.nome = '';
+      this.email = '';
     });
   }
 }
