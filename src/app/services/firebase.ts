@@ -6,15 +6,23 @@ import { HttpClient } from '@angular/common/http';
 })
 export class FirebaseService {
 
-  url = 'https://formadora4-8e812-default-rtdb.firebaseio.com/usuarios.json';
+  baseUrl = 'https://formadora4-8e812-default-rtdb.firebaseio.com/usuarios';
 
   constructor(private http: HttpClient) {}
 
   salvar(usuario: any) {
-    return this.http.post(this.url, usuario);
+    return this.http.post(`${this.baseUrl}.json`, usuario);
   }
 
   listar() {
-    return this.http.get(this.url);
+    return this.http.get(`${this.baseUrl}.json`);
+  }
+
+  editar(id: string, usuario: any) {
+    return this.http.put(`${this.baseUrl}/${id}.json`, usuario);
+  }
+
+  excluir(id: string) {
+    return this.http.delete(`${this.baseUrl}/${id}.json`);
   }
 }

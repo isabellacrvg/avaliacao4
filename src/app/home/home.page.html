@@ -25,22 +25,60 @@
   <br>
 
   <ion-button expand="block" (click)="salvarUsuario()">
-    Salvar no Firebase
+    {{ idEditando ? 'Atualizar Usuário' : 'Salvar no Firebase' }}
   </ion-button>
+
+  <hr>
+
+  <h2>Usuários Firebase</h2>
+
+  <ion-list>
+
+    @for(usuario of usuariosFirebase; track usuario.id){
+
+      <ion-item>
+
+        <ion-label>
+          <h2>{{ usuario.nome }}</h2>
+          <p>{{ usuario.email }}</p>
+        </ion-label>
+
+        <ion-button
+          size="small"
+          (click)="editarUsuario(usuario)">
+          Editar
+        </ion-button>
+
+        <ion-button
+          size="small"
+          color="danger"
+          (click)="excluirUsuario(usuario.id)">
+          Excluir
+        </ion-button>
+
+      </ion-item>
+
+    }
+
+  </ion-list>
 
   <hr>
 
   <h2>Usuários da API</h2>
 
   <ion-list>
+
     @for(usuario of usuarios; track usuario.id){
+
       <ion-item>
         <ion-label>
           <h2>{{ usuario.name }}</h2>
           <p>{{ usuario.email }}</p>
         </ion-label>
       </ion-item>
+
     }
+
   </ion-list>
 
 </ion-content>
